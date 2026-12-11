@@ -55,7 +55,7 @@ tool_ui_kind:
   type: str
   help: Where does the tool's user interface run?
   choices:
-    Separately hosted external application: standalone
+    Standalone tool (opens on a separate page): standalone
     In-app tool (renders below the datalab navigation): in-app
   default: standalone
 
@@ -69,7 +69,7 @@ tool_open_mode:
 
 add_item_table_action:
   type: bool
-  help: Add an action to selected-item dropdowns?
+  help: Add a selected-items action to item tables?
   default: false
 
 item_table_action_id:
@@ -84,7 +84,7 @@ item_table_action_id:
 
 item_table_action_label:
   type: str
-  help: Label shown in the selected-items dropdown
+  help: Label shown in the Actions menu after selecting items
   default: Open selected
   when: "{{ add_item_table_action }}"
   validator: >-
@@ -135,7 +135,7 @@ description:
   help: Short catalog and package description
   default: >-
     {% if tool_ui_kind == "in-app" %}An in-app tool for datalab{% else %}A
-    separately hosted external tool for datalab{% endif %}
+    standalone tool for datalab{% endif %}
 
 author_name:
   type: str

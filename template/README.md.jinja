@@ -17,12 +17,10 @@ generated with the
 [datalab tool plugin template](https://github.com/Matgenix/datalab-tool-plugin-template).
 {% if tool_ui_kind == "standalone" %}
 
-This repository produces two separately started runtimes: a provider adapter
-installed in the Datalab API and an external web process on its own origin.
+This project includes a tool provider installed in the datalab API and a
+standalone service on its own origin.
 
-> **TODO:** Replace this generated text with a short description of the real
-> application, its user workflow, and its architecture. Flask/Gunicorn are only
-> a replaceable starting point.
+> **TODO:** Describe what the tool does and how users work with it.
 {% endif %}
 
 ## Documentation
@@ -39,8 +37,8 @@ Deployment administrators must review this plugin's source, dependencies,
 built assets, maintainers, and release provenance before installation or
 upgrade.
 {% if tool_ui_kind == "standalone" %}
-See [INSTALL.md](INSTALL.md) for the generated development setup. Replace it
-with the real application's deployment documentation before release.
+Update [INSTALL.md](INSTALL.md) with the service's deployment steps before
+release.
 {% endif %}
 
 Releases are created from semantic version tags on

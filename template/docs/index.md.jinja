@@ -5,31 +5,28 @@
 ## Open the tool
 
 Sign in to datalab, click **Tools**, and choose **{{ tool_name }}**. It opens {% if tool_ui_kind == "in-app" %}inside datalab below the normal navigation{% else %}as a standalone application{% endif %}.
-{% if tool_ui_kind == "standalone" %}
-
-> **TODO:** Replace this page with user documentation for the real external
-> application.
-{% endif %}
 {% if add_item_table_action %}
 To start with items, select {{ item_table_action_min_items }}–{{ item_table_action_max_items }}
 rows in a supported table and choose
-**{{ item_table_action_label }}** from the selected-items menu.
+**{{ item_table_action_label }}** from the **Actions** menu.
 {% endif %}
 
-<!-- Replace this comment with the tool's normal user workflow before release. -->
+> **TODO:** Describe the tool's normal user workflow before release.
 
-If the tool is unavailable or reports an expired session, return to datalab and
-launch it again. Contact the deployment administrator if it does not appear in
-the complete Tools catalog.
+{% if tool_ui_kind == "standalone" -%}
+If the tool reports an expired launch, return to datalab and open it again.
+{% endif -%}
+Contact the deployment administrator if the tool is absent from
+**Tools → All tools**.
 
 ## Administration and development
 
 Deployment administrators should follow the repository's
 [installation guide](https://github.com/{{ repository_namespace }}/{{ repository_name }}/blob/main/INSTALL.md).
 Developers should start with datalab's
-[tool plugin development guide](https://docs.datalab-org.io/en/latest/plugin-development/tool-plugin/).
+[{% if tool_ui_kind == "in-app" %}in-app{% else %}standalone{% endif %} tool tutorial](https://docs.datalab-org.io/en/latest/plugin-development/{{ tool_ui_kind }}-tool-plugin/).
 {% if tool_ui_kind == "standalone" %}
 
-> **TODO:** Document the application's session, relaunch, logout, and
-> account-switch behavior if it adds persistent state.
+> **TODO:** If the service keeps a delegated tool session, explain how to
+> relaunch, sign out, and switch accounts.
 {% endif -%}

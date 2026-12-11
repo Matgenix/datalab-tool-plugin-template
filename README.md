@@ -12,14 +12,13 @@ pre-commit checks, an MIT license, and Copier update metadata.
 
 ## Choose a tool type
 
-- **In-app** renders below datalab's navigation and uses the browser-session
-  frontend SDK. The template includes a minimal Vue/Vite frontend.
-- **Standalone** generates a Datalab-side provider adapter plus a separately
-  started external application on its own origin. Flask/Gunicorn are a
-  replaceable protocol reference; the one-shot app keeps no persistent login,
-  session, token, or result.
+- **In-app** includes a Vue/Vite frontend bundle that runs inside the datalab
+  webapp and uses the frontend SDK with the datalab browser session.
+- **Standalone** includes a tool provider in the datalab API and a separately
+  started Flask service on its own origin. The service demonstrates browser
+  authorization and the server-side exchange for a tool access token.
 
-Either type can add a selected-items table action. Read
+Either type can add a selected-items action. Read
 [Developing tool plugins](https://docs.datalab-org.io/en/latest/plugin-development/tool-plugin/)
 before choosing; it explains the UI trade-offs, provider contract, permissions,
 testing, packaging, and release workflow.
